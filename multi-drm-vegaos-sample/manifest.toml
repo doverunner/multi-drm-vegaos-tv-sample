@@ -1,0 +1,88 @@
+schema-version = 1
+
+[package]
+id = "com.doverunner.multi.drm.vegaos.sample"
+title = "Multi-DRM Vega OS Sample"
+version = "1.0.0"
+icon = "@image/icon.png"
+
+[components]
+[[components.interactive]]
+id = "com.doverunner.multi.drm.vegaos.sample.main"
+runtime-module = "/com.amazon.kepler.keplerscript.runtime.loader_2@IKeplerScript_2_0"
+categories = [
+  "com.amazon.category.main",
+]
+launch-type = "singleton"
+
+[processes]
+[[processes.group]]
+component-ids = ["com.doverunner.multi.drm.vegaos.sample.main"]
+
+[wants]
+[[wants.service]]
+id = "com.amazon.drm.key"
+
+[[wants.service]]
+id = "com.amazon.drm.crypto"
+
+[[wants.service]]
+id = "com.amazon.media.server"
+
+[[wants.service]]
+id = "com.amazon.mediametrics.service"
+
+[[wants.service]]
+id = "com.amazon.inputd.service"
+
+[[wants.service]]
+id = "com.amazon.media.playersession.service"
+
+[[wants.service]]
+id = "com.amazon.mediabuffer.service"
+
+[[wants.service]]
+id = "com.amazon.mediatransform.service"
+
+[[wants.service]]
+id = "com.amazon.gipc.uuid.*"
+
+[[wants.service]]
+id = "com.amazon.audio.stream"
+
+[[wants.service]]
+id = "com.amazon.audio.control"
+
+[[wants.service]]
+id = "com.amazon.audio.system"
+
+[[wants.service]]
+id = "com.amazon.network.service"
+
+[needs]
+[[needs.privilege]]
+id = "com.amazon.media.secureplayback"
+
+[[needs.privilege]]
+id = "com.amazon.privilege.security.file-sharing"
+
+[[needs.privilege]]
+id = "com.amazon.network.privilege.net-info"
+
+[offers]
+[[offers.service]]
+id = "com.amazon.gipc.uuid.*"
+
+[[offers.interaction]]
+id = "com.doverunner.multi.drm.vegaos.sample.main"
+
+[[offers.module]]
+id = "/com.doverunner.multi.drm.vegaos.sample.main@IMod1"
+includes-messages = [
+  "pkg://com.doverunner.multi.drm.vegaos.sample.main"
+]
+
+[[message]]
+uri = "pkg://com.doverunner.multi.drm.vegaos.sample.main"
+sender-privileges = ["*"]
+receiver-privileges = ["self"]
