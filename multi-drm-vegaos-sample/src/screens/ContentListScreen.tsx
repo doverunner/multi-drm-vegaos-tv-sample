@@ -25,7 +25,7 @@ const ContentListScreen = ({ onSelectContent }: Props) => {
     return (
       <TouchableHighlight
         style={styles.item}
-               onPress={() => onSelectContent(item)}
+        onPress={() => onSelectContent(item)}
         underlayColor="#2a2a2a"
       >
         <View style={styles.itemInner}>
@@ -35,9 +35,7 @@ const ContentListScreen = ({ onSelectContent }: Props) => {
           </View>
           <View style={styles.badges}>
             <Text style={styles.formatBadge}>{item.format}</Text>
-            {drmLabel && (
-              <Text style={styles.drmBadge}>{drmLabel}</Text>
-            )}
+            {drmLabel && <Text style={styles.drmBadge}>{drmLabel}</Text>}
           </View>
         </View>
       </TouchableHighlight>

@@ -18,7 +18,9 @@ export function describeVideoDrmState(
   video: VideoPlayer | null,
   expectedKeySystem?: string,
 ): string {
-  if (!video) return 'video=null';
+  if (!video) {
+    return 'video=null';
+  }
 
   const chunks: string[] = [];
   if (expectedKeySystem) {
@@ -48,8 +50,12 @@ export function describeVideoDrmState(
 }
 
 export function shortKeySystem(ks: string): string {
-  if (ks === 'com.widevine.alpha') return 'WV';
-  if (ks === 'com.microsoft.playready') return 'PR';
+  if (ks === 'com.widevine.alpha') {
+    return 'WV';
+  }
+  if (ks === 'com.microsoft.playready') {
+    return 'PR';
+  }
   return ks;
 }
 
@@ -60,7 +66,9 @@ export function patchSetMediaKeysForDiag(
   log: (line: string) => void,
 ): void {
   const anyV = video as any;
-  if (anyV[PATCH_KEY]) return;
+  if (anyV[PATCH_KEY]) {
+    return;
+  }
   anyV[PATCH_KEY] = true;
 
   const original = video.setMediaKeys.bind(video);

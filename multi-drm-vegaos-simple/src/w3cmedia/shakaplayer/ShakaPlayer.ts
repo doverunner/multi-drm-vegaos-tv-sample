@@ -26,7 +26,6 @@ export interface ShakaPlayerSettings {
   abrMaxHeight?: number;
 }
 
-
 export class ShakaPlayer implements PlayerInterface {
   player: shaka.Player;
   private setting_: ShakaPlayerSettings;
@@ -64,8 +63,12 @@ export class ShakaPlayer implements PlayerInterface {
     type: shaka.net.NetworkingEngine.RequestType,
     request: shaka.extern.Request,
   ): void => {
-    if (type !== shaka.net.NetworkingEngine.RequestType.LICENSE) return;
-    if (!this.lastUplynkPrefix) return;
+    if (type !== shaka.net.NetworkingEngine.RequestType.LICENSE) {
+      return;
+    }
+    if (!this.lastUplynkPrefix) {
+      return;
+    }
 
     if (request.uris[0].includes('wv')) {
       request.uris[0] = this.lastUplynkPrefix.concat('/wv');
@@ -81,7 +84,9 @@ export class ShakaPlayer implements PlayerInterface {
     requestType: shaka.net.NetworkingEngine.RequestType,
     request: shaka.extern.Request,
   ) {
-    if (requestType !== shaka.net.NetworkingEngine.RequestType.LICENSE) return;
+    if (requestType !== shaka.net.NetworkingEngine.RequestType.LICENSE) {
+      return;
+    }
     headers.forEach((value, key) => {
       request.headers[key] = value;
     });
@@ -133,7 +138,9 @@ export class ShakaPlayer implements PlayerInterface {
 
     // Custom license request headers (e.g. DoveRunner AuthData(token))
     if (content.drm_license_header) {
-      const headerMap: Map<string, string> = new Map(content.drm_license_header);
+      const headerMap: Map<string, string> = new Map(
+        content.drm_license_header,
+      );
       netEngine.registerRequestFilter((type, request) => {
         this.addLicenseRequestHeaders_(headerMap, type, request);
       });
@@ -149,8 +156,14 @@ export class ShakaPlayer implements PlayerInterface {
 
     // Cap resolution on non-TV devices
     if (!Platform.isTV) {
-      this.setting_.abrMaxWidth = Math.min(1919, this.setting_.abrMaxWidth ?? 1919);
-      this.setting_.abrMaxHeight = Math.min(1079, this.setting_.abrMaxHeight ?? 1079);
+      this.setting_.abrMaxWidth = Math.min(
+        1919,
+        this.setting_.abrMaxWidth ?? 1919,
+      );
+      this.setting_.abrMaxHeight = Math.min(
+        1079,
+        this.setting_.abrMaxHeight ?? 1079,
+      );
     }
 
     this.player.configure({
@@ -236,12 +249,16 @@ export class ShakaPlayer implements PlayerInterface {
   }
 
   seekBack(): void {
-    if (!this.mediaElement) return;
+    if (!this.mediaElement) {
+      return;
+    }
     this.mediaElement.currentTime = this.mediaElement.currentTime - 10;
   }
 
   seekFront(): void {
-    if (!this.mediaElement) return;
+    if (!this.mediaElement) {
+      return;
+    }
     this.mediaElement.currentTime = this.mediaElement.currentTime + 10;
   }
 
@@ -250,7 +267,9 @@ export class ShakaPlayer implements PlayerInterface {
    * Caller must await this before native VideoPlayer.deinitializeSync.
    */
   async unload(): Promise<void> {
-    if (!this.player) return;
+    if (!this.player) {
+      return;
+    }
     const player = this.player;
     this.player = null;
     try {

@@ -8,12 +8,7 @@ import {
   KeplerVideoSurfaceView,
   VideoPlayer,
 } from '@amazon-devices/react-native-w3cmedia';
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -39,7 +34,6 @@ const ICON_EXPAND = '\u26F6';
 /** After teardown, brief delay before leaving screen (vega-video-sample uses ~700ms). */
 const BACK_NAVIGATION_DELAY_MS = 700;
 
-
 const PlayerScreen = ({ content, onBack }: Props) => {
   const [isInitialized, setIsInitialized] = useState(false);
   const [isEnded, setIsEnded] = useState(false);
@@ -52,7 +46,7 @@ const PlayerScreen = ({ content, onBack }: Props) => {
   const videoRef = useRef<VideoPlayer | null>(null);
   const playerRef = useRef<ShakaPlayer | null>(null);
   const handlerRef = useRef<VideoHandler | null>(null);
-  const appendDiagRef = useRef<(line: string) => void>(() => {});
+  const appendDiagRef = useRef<(_line: string) => void>(() => {});
   const sidePanelVisibleRef = useRef(true);
   /** Latest navigateBack for TV remote / BackHandler (avoid stale closure). */
   const navigateBackRef = useRef<() => boolean>(() => true);
@@ -89,7 +83,7 @@ const PlayerScreen = ({ content, onBack }: Props) => {
       }
     })();
     return true;
-  }, [onBack, appendDiag]);
+  }, [onBack]);
 
   navigateBackRef.current = navigateBack;
 
@@ -130,7 +124,9 @@ const PlayerScreen = ({ content, onBack }: Props) => {
     const appStateSub = keplerAppStateManager.addAppStateListener(
       'change',
       nextState => {
-        if (nextState === 'background') navigateBack();
+        if (nextState === 'background') {
+          navigateBack();
+        }
       },
     );
 
@@ -152,14 +148,19 @@ const PlayerScreen = ({ content, onBack }: Props) => {
       if (Platform.isTV) {
         BackHandler.removeEventListener('hardwareBackPress', onHardwareBack);
       }
+      // VideoHandler assigns videoRef.current after this effect runs, so the
+      // cleanup must read the latest value instead of a copy taken at mount.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       videoRef.current?.clearSurfaceHandle('');
       void handlerRef.current?.destroy('unmount');
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!isEnded) return;
+    if (!isEnded) {
+      return;
+    }
     const timer = setTimeout(navigateBack, 2000);
     return () => clearTimeout(timer);
   }, [isEnded, navigateBack]);
@@ -313,7 +314,9 @@ const PlayerScreen = ({ content, onBack }: Props) => {
                   </Text>
                   <View style={styles.sideLogBox}>
                     <View style={styles.diagHeader}>
-                      <Text style={styles.diagTitle}>Playback / DRM Diagnostics</Text>
+                      <Text style={styles.diagTitle}>
+                        Playback / DRM Diagnostics
+                      </Text>
                       <TouchableHighlight
                         style={styles.diagClear}
                         onPress={() => setDiagLines([])}
@@ -330,14 +333,12 @@ const PlayerScreen = ({ content, onBack }: Props) => {
                       showsVerticalScrollIndicator
                     >
                       {diagLines.length === 0 ? (
-                        <Text style={styles.diagLineMuted}>Waiting for events…
+                        <Text style={styles.diagLineMuted}>
+                          Waiting for events…
                         </Text>
                       ) : (
                         diagLines.map((line, i) => (
-                          <Text
-                            key={`log-${i}`}
-                            style={styles.diagLine}
-                          >
+                          <Text key={`log-${i}`} style={styles.diagLine}>
                             {line}
                           </Text>
                         ))
@@ -348,7 +349,6 @@ const PlayerScreen = ({ content, onBack }: Props) => {
               )}
             </View>
           </View>
-
         </>
       )}
     </View>

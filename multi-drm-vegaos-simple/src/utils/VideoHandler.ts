@@ -64,7 +64,9 @@ export class VideoHandler {
   }
 
   async destroy(): Promise<boolean> {
-    if (!this.videoRef.current) return false;
+    if (!this.videoRef.current) {
+      return false;
+    }
 
     try {
       this.videoRef.current.pause();
@@ -94,7 +96,9 @@ export class VideoHandler {
 
   private loadContent(): void {
     const video = this.videoRef.current;
-    if (!video) return;
+    if (!video) {
+      return;
+    }
 
     if (this.content.textTrack) {
       for (const track of this.content.textTrack) {
@@ -184,7 +188,9 @@ export class VideoHandler {
 
   private setupEventListeners(): void {
     const v = this.videoRef.current;
-    if (!v) return;
+    if (!v) {
+      return;
+    }
     v.addEventListener('loadedmetadata', this.onLoadedMetadata);
     v.addEventListener('timeupdate', this.onTimeUpdate);
     v.addEventListener('ended', this.onEnded);
@@ -197,7 +203,9 @@ export class VideoHandler {
 
   private removeEventListeners(): void {
     const v = this.videoRef.current;
-    if (!v) return;
+    if (!v) {
+      return;
+    }
     v.removeEventListener('loadedmetadata', this.onLoadedMetadata);
     v.removeEventListener('timeupdate', this.onTimeUpdate);
     v.removeEventListener('ended', this.onEnded);

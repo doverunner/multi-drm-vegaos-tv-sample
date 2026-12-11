@@ -16,7 +16,10 @@ const DEFAULT_ABR_MAX_WIDTH = Platform.isTV ? 3840 : 1919;
 const DEFAULT_ABR_MAX_HEIGHT = Platform.isTV ? 2160 : 1079;
 
 /** Who called destroy — used to interpret “skip” (preBuffer skip is often normal). */
-export type VideoHandlerDestroyReason = 'preBuffer' | 'navigateBack' | 'unmount';
+export type VideoHandlerDestroyReason =
+  | 'preBuffer'
+  | 'navigateBack'
+  | 'unmount';
 
 export class VideoHandler {
   private videoRef: React.MutableRefObject<VideoPlayer | null>;
@@ -128,7 +131,9 @@ export class VideoHandler {
 
   private loadContent(): void {
     const video = this.videoRef.current;
-    if (!video) return;
+    if (!video) {
+      return;
+    }
 
     // Load subtitle tracks if provided
     if (this.content.textTrack) {
@@ -248,7 +253,9 @@ export class VideoHandler {
 
   private setupEventListeners(): void {
     const v = this.videoRef.current;
-    if (!v) return;
+    if (!v) {
+      return;
+    }
     v.addEventListener('loadedmetadata', this.onLoadedMetadata);
     v.addEventListener('timeupdate', this.onTimeUpdate);
     v.addEventListener('ended', this.onEnded);
@@ -263,7 +270,9 @@ export class VideoHandler {
 
   private removeEventListeners(): void {
     const v = this.videoRef.current;
-    if (!v) return;
+    if (!v) {
+      return;
+    }
     v.removeEventListener('loadedmetadata', this.onLoadedMetadata);
     v.removeEventListener('timeupdate', this.onTimeUpdate);
     v.removeEventListener('ended', this.onEnded);

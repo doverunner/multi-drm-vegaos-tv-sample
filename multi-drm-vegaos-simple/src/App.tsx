@@ -1,11 +1,6 @@
 import { useHideSplashScreenCallback } from '@amazon-devices/react-native-kepler';
 import React, { useEffect, useState } from 'react';
-import {
-  StyleSheet,
-  Text,
-  TouchableHighlight,
-  View,
-} from 'react-native';
+import { StyleSheet, Text, TouchableHighlight, View } from 'react-native';
 import { ContentItem } from './types/ContentItem';
 import PlayerScreen from './screens/PlayerScreen';
 
@@ -37,32 +32,30 @@ const CONTENT: ContentItem = {
 //   secure: true,
 // };
 
-
 const App = () => {
   const [playing, setPlaying] = useState(true);
   const hideSplashScreen = useHideSplashScreenCallback();
 
   useEffect(() => {
     hideSplashScreen();
-  }, []);
+  }, [hideSplashScreen]);
 
   if (playing) {
-    return (
-      <PlayerScreen
-        content={CONTENT}
-        onBack={() => setPlaying(false)}
-      />
-    );
+    return <PlayerScreen content={CONTENT} onBack={() => setPlaying(false)} />;
   }
 
   return (
     <View style={styles.idle}>
       <TouchableHighlight
+        // TouchableHighlight supports hasTVPreferredFocus at runtime, but the
+        // React Native 0.72 type definitions do not declare it.
+        // @ts-expect-error: prop missing from TouchableHighlightProps
+        hasTVPreferredFocus
         style={styles.playBtn}
         onPress={() => setPlaying(true)}
         underlayColor="#d4891a"
       >
-        <Text style={styles.playBtnText}>▶  Play</Text>
+        <Text style={styles.playBtnText}>▶ Play</Text>
       </TouchableHighlight>
     </View>
   );

@@ -8,12 +8,7 @@ import {
   KeplerVideoSurfaceView,
   VideoPlayer,
 } from '@amazon-devices/react-native-w3cmedia';
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -50,7 +45,9 @@ const PlayerScreen = ({ content, onBack }: Props) => {
   const keplerAppStateManager = useKeplerAppStateManager();
 
   const navigateBack = useCallback(() => {
-    if (teardownStartedRef.current) return true;
+    if (teardownStartedRef.current) {
+      return true;
+    }
     teardownStartedRef.current = true;
     videoRef.current?.clearSurfaceHandle('');
     void (async () => {
@@ -69,9 +66,15 @@ const PlayerScreen = ({ content, onBack }: Props) => {
   navigateBackRef.current = navigateBack;
 
   useTVEventHandler((evt: HWEvent) => {
-    if (!Platform.isTV) return;
-    if (!evt || evt.eventType !== 'back') return;
-    if (evt.eventKeyAction === 1) return;
+    if (!Platform.isTV) {
+      return;
+    }
+    if (!evt || evt.eventType !== 'back') {
+      return;
+    }
+    if (evt.eventKeyAction === 1) {
+      return;
+    }
     navigateBackRef.current();
   });
 
@@ -90,7 +93,9 @@ const PlayerScreen = ({ content, onBack }: Props) => {
     const appStateSub = keplerAppStateManager.addAppStateListener(
       'change',
       nextState => {
-        if (nextState === 'background') navigateBack();
+        if (nextState === 'background') {
+          navigateBack();
+        }
       },
     );
 
@@ -108,14 +113,19 @@ const PlayerScreen = ({ content, onBack }: Props) => {
       if (Platform.isTV) {
         BackHandler.removeEventListener('hardwareBackPress', onHardwareBack);
       }
+      // VideoHandler assigns videoRef.current after this effect runs, so the
+      // cleanup must read the latest value instead of a copy taken at mount.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       videoRef.current?.clearSurfaceHandle('');
       void handlerRef.current?.destroy();
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!isEnded) return;
+    if (!isEnded) {
+      return;
+    }
     const timer = setTimeout(navigateBack, 2000);
     return () => clearTimeout(timer);
   }, [isEnded, navigateBack]);
